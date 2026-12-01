@@ -18,23 +18,23 @@ The Rain in Australia dataset contains about 10 years of daily weather observati
 4. **Overfitting and hyperparameter tuning**: `max_depth` (error curve for depths 1–20) and `max_leaf_nodes`
 5. **Random forest**: 100 trees, feature importance, final evaluation on the test set
 
-## Results (validation accuracy)
+## Results (accuracy)
 
-| Model | Train | Validation |
+| Model | Train | Validation (2015) |
 |---|---|---|
 | Always predict "No" (baseline) | – | 0.788 |
-| Decision tree (no limits) | 1.000 | 0.792 |
+| Decision tree (no limits) | 1.000 | 0.791 |
 | Decision tree, `max_depth=3` | 0.829 | 0.833 |
-| Decision tree, `max_depth=7` | – | 0.845 |
+| Decision tree, `max_depth=7` | 0.847 | 0.845 |
 | Decision tree, `max_leaf_nodes=128` | 0.848 | 0.844 |
-| **Random forest (100 trees)** | 1.000 | **0.857** |
+| **Random forest (100 trees)** | 1.000 | **0.856** |
+
+**Random forest accuracy on the test set (2016–2017): 0.845**
 
 - An unrestricted decision tree memorizes the training data (depth 48) and is barely better than always predicting "No".
-- Limiting the depth or the number of leaves reduces overfitting and improves validation accuracy.
-- The random forest gives the best validation accuracy.
+- Limiting the depth or the number of leaves reduces overfitting; `max_depth=7` gives the lowest validation error.
+- The random forest gives the best validation accuracy and keeps a similar accuracy on the unseen test years.
 - `Humidity3pm` is by far the most important feature, followed by sunshine, pressure and rainfall.
-
-> These scores were produced before preprocessing was changed to be fitted on the training set only; re-running the notebook may change them slightly and also adds the test-set score.
 
 ## How to run
 
